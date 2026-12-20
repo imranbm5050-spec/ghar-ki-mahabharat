@@ -14,8 +14,14 @@ jobs:
           KEY = os.environ["ELEVEN_API_KEY"]
           VOICE = {"R": "m5qndnI7u4OAdXhH0Mr5", "S": "mActWQg9kibLro6Z2ouY", "K": "Sm1seazb4gs7RSlUVw7c"}
           SPEED = {"R": 1.05, "S": 1.05, "K": 1.08}
-          # Free plan cannot use library voices via API: fall back to default voices (Adam, Rachel, Bella)
-          FALLBACK = {"R": "pNInz6obpgDQGcFmaJgB", "S": "21m00Tcm4TlvDq8ikWAM", "K": "EXAVITQu4vr4xnSDxMaL"}
+          # Free plan cannot use library voices via API: pick the account's own premade voices instead
+          vl = requests.get("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": KEY}, timeout=60).json().get("voices", [])
+          pre = [v for v in vl if v.get("category") == "premade"]
+          print("premade voices:", [(v["name"], (v.get("labels") or {}).get("gender")) for v in pre])
+          male = [v["voice_id"] for v in pre if (v.get("labels") or {}).get("gender") == "male"]
+          fem = [v["voice_id"] for v in pre if (v.get("labels") or {}).get("gender") == "female"]
+          assert male and len(fem) >= 2, "not enough premade voices: %d male, %d female" % (len(male), len(fem))
+          FALLBACK = {"R": male[0], "S": fem[0], "K": fem[1]}
           LINES = [
               ("R", "मेरी दो बीवियाँ हैं... और रोज़ महाभारत!"),
               ("S", "सुनो जी! आज चाय कौन बनाएगा?"),
