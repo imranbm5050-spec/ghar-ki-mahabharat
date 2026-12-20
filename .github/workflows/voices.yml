@@ -1,0 +1,50 @@
+name: Ep01 voices
+on: workflow_dispatch
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate 15 lines with ElevenLabs
+        env:
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+        run: |
+          pip -q install requests
+          python - <<'PY'
+          import requests, os, time
+          KEY = os.environ["ELEVEN_API_KEY"]
+          VOICE = {"R": "m5qndnI7u4OAdXhH0Mr5", "S": "mActWQg9kibLro6Z2ouY", "K": "Sm1seazb4gs7RSlUVw7c"}
+          SPEED = {"R": 1.05, "S": 1.05, "K": 1.08}
+          LINES = [
+              ("R", "मेरी दो बीवियाँ हैं... और रोज़ महाभारत!"),
+              ("S", "सुनो जी! आज चाय कौन बनाएगा?"),
+              ("K", "मैं बनाऊँगी! दीदी को आती ही नहीं!"),
+              ("S", "क्या? मेरी चाय पूरे मोहल्ले में मशहूर है!"),
+              ("R", "हे भगवान! अब चाय पर युद्ध होगा!"),
+              ("K", "मशहूर नहीं, बदनाम! चाय में नमक डालती हो!"),
+              ("S", "तुम्हारी चाय में तो पत्ती ही नहीं होती!"),
+              ("R", "रुको रुको! मैं दोनों की चाय पीऊँगा!"),
+              ("S", "तो बताओ, किसकी चाय सबसे अच्छी?"),
+              ("K", "सच बोलना, वरना आज खाना बंद!"),
+              ("R", "भगवान, आज तो मैं गया..."),
+              ("R", "वाह! दोनों की चाय लाजवाब है!"),
+              ("S", "झूठ! दोनों अच्छी कैसे हो सकती हैं?"),
+              ("K", "रमेश! आज तुम्हारी ख़ैर नहीं!"),
+              ("R", "कल मिलेंगे... अगर ज़िंदा बचा! पार्ट टू!"),
+          ]
+          os.makedirs("v", exist_ok=True)
+          for i, (s, t) in enumerate(LINES, 1):
+              r = requests.post(
+                  "https://api.elevenlabs.io/v1/text-to-speech/" + VOICE[s] + "?output_format=mp3_44100_128",
+                  headers={"xi-api-key": KEY},
+                  json={"text": t, "model_id": "eleven_multilingual_v2",
+                        "voice_settings": {"stability": 0.32, "similarity_boost": 0.8, "style": 0.55,
+                                          "use_speaker_boost": True, "speed": SPEED[s]}}, timeout=120)
+              assert r.status_code == 200, "Beat %d fail: %d %s" % (i, r.status_code, r.text[:200])
+              open("v/%02d.mp3" % i, "wb").write(r.content)
+              print("ok", i)
+              time.sleep(0.4)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep01_voices
+          path: v/*.mp3
