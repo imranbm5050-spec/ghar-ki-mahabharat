@@ -14,14 +14,26 @@ jobs:
           KEY = os.environ["ELEVEN_API_KEY"]
           VOICE = {"R": "m5qndnI7u4OAdXhH0Mr5", "S": "mActWQg9kibLro6Z2ouY", "K": "Sm1seazb4gs7RSlUVw7c"}
           SPEED = {"R": 1.05, "S": 1.05, "K": 1.08}
-          # Free plan cannot use library voices via API: pick the account's own premade voices instead
-          vl = requests.get("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": KEY}, timeout=60).json().get("voices", [])
-          pre = [v for v in vl if v.get("category") == "premade"]
-          print("premade voices:", [(v["name"], (v.get("labels") or {}).get("gender")) for v in pre])
-          male = [v["voice_id"] for v in pre if (v.get("labels") or {}).get("gender") == "male"]
-          fem = [v["voice_id"] for v in pre if (v.get("labels") or {}).get("gender") == "female"]
-          assert male and len(fem) >= 2, "not enough premade voices: %d male, %d female" % (len(male), len(fem))
-          FALLBACK = {"R": male[0], "S": fem[0], "K": fem[1]}
+          # Free plan cannot use library voices via API: probe default voices and keep the ones that work
+          MALE = ["pNInz6obpgDQGcFmaJgB", "ErXwobaYiN019PkySvjV", "VR6AewLTigWG4xSOukaG", "TxGEqnHWrfWFTfGW9XjX", "yoZ06aMxZJZ28mfd3POQ", "nPczCjzI2devNBz1zQrb", "onwK4e9ZLuTAKqWW03F9", "JBFqnCBsd6RMkjVDRZzb", "CwhRBWXzGAHq8TQ4Fs17", "N2lVS1w4EtoT3dr4eOWO", "IKne3meq5aSn9XLyUdCD", "TX3LPaxmHKxFdv7VOQHJ", "bIHbv24MWmeRgasZH58o"]
+          FEM = ["EXAVITQu4vr4xnSDxMaL", "MF3mGyEYCl7XYWbV9V6O", "AZnzlk1XvdvUeBnXmlld", "21m00Tcm4TlvDq8ikWAM", "Xb7hH8MSUJpSbSDYk0k2", "XrExE9yKIg1WjnnlVkGX", "cgSgspJ2msm6clMCkdW9", "pFZP5JQG7iQjIQuC4Bku", "FGY2WhTYpPnrIDTdsKH5", "XB0fDUnXU5powFXDhCwa", "SAz9YHcvj6GT2YYXdXww"]
+          def works(v):
+              r = requests.post("https://api.elevenlabs.io/v1/text-to-speech/" + v + "?output_format=mp3_44100_128",
+                                headers={"xi-api-key": KEY}, json={"text": "नमस्ते", "model_id": "eleven_multilingual_v2"}, timeout=60)
+              print("probe", v, r.status_code)
+              return r.status_code == 200
+          def pick(cands, n):
+              ok = []
+              for v in cands:
+                  if works(v):
+                      ok.append(v)
+                  if len(ok) == n:
+                      break
+              return ok
+          m = pick(MALE, 1)
+          f = pick(FEM, 2)
+          assert m and len(f) == 2, "not enough usable default voices: %d male, %d female" % (len(m), len(f))
+          FALLBACK = {"R": m[0], "S": f[0], "K": f[1]}
           LINES = [
               ("R", "मेरी दो बीवियाँ हैं... और रोज़ महाभारत!"),
               ("S", "सुनो जी! आज चाय कौन बनाएगा?"),
