@@ -1,5 +1,11 @@
-name: Ep01 voices
-on: workflow_dispatch
+name: Episode voices
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "episode number e.g. 02"
+        required: true
+        default: "02"
 permissions:
   contents: write
 jobs:
@@ -10,6 +16,7 @@ jobs:
       - name: Generate 15 lines with ElevenLabs
         env:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+          EP: ${{ github.event.inputs.ep }}
         run: |
           pip -q install requests
           python - <<'PY'
@@ -37,23 +44,8 @@ jobs:
           f = pick(FEM, 2)
           assert m and len(f) == 2, "not enough usable default voices: %d male, %d female" % (len(m), len(f))
           FALLBACK = {"R": m[0], "S": f[0], "K": f[1]}
-          LINES = [
-              ("R", "मेरी दो बीवियाँ हैं... और रोज़ महाभारत!"),
-              ("S", "सुनो जी! आज चाय कौन बनाएगा?"),
-              ("K", "मैं बनाऊँगी! दीदी को आती ही नहीं!"),
-              ("S", "क्या? मेरी चाय पूरे मोहल्ले में मशहूर है!"),
-              ("R", "हे भगवान! अब चाय पर युद्ध होगा!"),
-              ("K", "मशहूर नहीं, बदनाम! चाय में नमक डालती हो!"),
-              ("S", "तुम्हारी चाय में तो पत्ती ही नहीं होती!"),
-              ("R", "रुको रुको! मैं दोनों की चाय पीऊँगा!"),
-              ("S", "तो बताओ, किसकी चाय सबसे अच्छी?"),
-              ("K", "सच बोलना, वरना आज खाना बंद!"),
-              ("R", "भगवान, आज तो मैं गया..."),
-              ("R", "वाह! दोनों की चाय लाजवाब है!"),
-              ("S", "झूठ! दोनों अच्छी कैसे हो सकती हैं?"),
-              ("K", "रमेश! आज तुम्हारी ख़ैर नहीं!"),
-              ("R", "कल मिलेंगे... अगर ज़िंदा बचा! पार्ट टू!"),
-          ]
+          import json
+          LINES = [(x["spk"], x["text"]) for x in json.load(open("episodes/ep%s.json" % os.environ["EP"]))["beats"]]
           os.makedirs("v", exist_ok=True)
           def tts(voice, s, t):
               return requests.post(
@@ -74,14 +66,14 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: ep01_voices
+          name: ep${{ github.event.inputs.ep }}_voices
           path: v/*.mp3
       - name: Commit voices to repo
         run: |
-          mkdir -p voices/ep01
-          cp v/*.mp3 voices/ep01/
+          mkdir -p voices/ep${{ github.event.inputs.ep }}
+          cp v/*.mp3 voices/ep${{ github.event.inputs.ep }}/
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add voices
-          git commit -m "Add Ep01 voices" || echo "nothing to commit"
+          git commit -m "Add Ep${{ github.event.inputs.ep }} voices" || echo "nothing to commit"
           git push

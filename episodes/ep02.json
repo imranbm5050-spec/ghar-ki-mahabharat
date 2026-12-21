@@ -1,0 +1,23 @@
+{
+ "ep": 2,
+ "series": "घर की महाभारत",
+ "title": "रिमोट वॉर",
+ "next": "पार्ट 3: खाना कौन बनाएगा  |  कल 1 बजे",
+ "beats": [
+  {"shot":"CU_R_cam","spk":"R","text":"आज इतवार है... और रिमोट एक!","hl":["रिमोट"],"fx":["punch","ding"]},
+  {"shot":"W_calm","spk":"S","text":"सुनो जी! मेरा सीरियल लगाओ!","hl":["सीरियल"],"fx":["whoosh","punch"]},
+  {"shot":"CU_K_smug","spk":"K","text":"नहीं! आज क्रिकेट मैच है!","hl":["क्रिकेट"],"fx":["boing","punch"]},
+  {"shot":"CU_S_angry","spk":"S","text":"मेरा सीरियल पहले आएगा!","hl":["पहले"],"fx":["shake","thud"],"sticker":"anger"},
+  {"shot":"CU_R_scared","spk":"R","text":"हे भगवान! अब रिमोट पर जंग!","hl":["जंग"],"fx":["whoosh","punch"],"sticker":"sweat"},
+  {"shot":"CU_K_angry","spk":"K","text":"रिमोट मेरे पास है, हट जाओ!","hl":["हट जाओ"],"fx":["shake","thud"],"sticker":"anger"},
+  {"shot":"CU_S_smug","spk":"S","text":"देखती हूँ, कौन छीनता है!","hl":["छीनता"],"fx":["flash","boing"]},
+  {"shot":"W_fight","spk":"R","text":"रुको! रिमोट मुझे दे दो!","hl":["रिमोट"],"fx":["whoosh","punch"],"sticker":"sweat"},
+  {"shot":"W_cups","spk":"S","text":"तुम किसके साथ हो, बोलो?","hl":["किसके"],"fx":["punch","ding"]},
+  {"shot":"W_cups","spk":"K","text":"मेरे साथ, है ना रमेश?","hl":["मेरे"],"fx":["shake","thud"]},
+  {"shot":"CU_R_scared","spk":"R","text":"मैं... मैं रिमोट छुपा दूँगा!","hl":["छुपा"],"fx":["gulp","punch"],"sticker":"sweat"},
+  {"shot":"CU_R_smile","spk":"R","text":"अब ना सीरियल, ना क्रिकेट!","hl":["ना सीरियल"],"fx":["ding","punch"],"sticker":"sparkle"},
+  {"shot":"M_R_S","spk":"S","text":"रमेश! रिमोट कहाँ है?","hl":["कहाँ"],"fx":["shake","scratch"],"sticker":"anger"},
+  {"shot":"W_throw","spk":"K","text":"टीवी ही तोड़ दूँगी तुम्हारा!","hl":["तोड़"],"fx":["shake","whack"],"sticker":"stars","sticker_on":"R"},
+  {"shot":"CU_R_cam","spk":"R","text":"टीवी टूट गया... पार्ट थ्री!","hl":["पार्ट थ्री"],"fx":["punch","tada"],"end":true}
+ ]
+}
