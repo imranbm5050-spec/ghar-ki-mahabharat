@@ -1,0 +1,25 @@
+{
+ "ep": 3,
+ "series": "घर की महाभारत",
+ "title": "खाना कौन बनाएगा",
+ "names": {"R": "लियो", "S": "प्रिया", "K": "मीरा"},
+ "shots_dir": "/home/claude/series/shots_leo",
+ "next": "पार्ट 4: शॉपिंग का तूफ़ान  |  कल",
+ "beats": [
+  {"shot":"CU_R_cam","spk":"R","text":"मेरी दो बीवियाँ हैं... और आज भूख भी!","hl":["भूख"],"fx":["punch","ding"]},
+  {"shot":"W_calm","spk":"S","text":"सुनो लियो! आज खाना कौन बनाएगा?","hl":["खाना"],"fx":["whoosh","punch"]},
+  {"shot":"CU_K_smug","spk":"K","text":"मैं नहीं! कल मैंने बनाया था!","hl":["मैं नहीं"],"fx":["boing","punch"]},
+  {"shot":"CU_S_angry","spk":"S","text":"तुम्हारे कल के खाने में नमक नहीं था!","hl":["नमक"],"fx":["shake","thud"],"sticker":"anger"},
+  {"shot":"CU_R_scared","spk":"R","text":"हे भगवान! अब रसोई में जंग!","hl":["जंग"],"fx":["whoosh","punch"],"sticker":"sweat"},
+  {"shot":"CU_K_angry","spk":"K","text":"और तुम्हारी दाल तो पानी थी!","hl":["पानी"],"fx":["shake","thud"],"sticker":"anger"},
+  {"shot":"CU_S_smug","spk":"S","text":"आज का खाना लियो बनाएगा!","hl":["लियो"],"fx":["flash","boing"]},
+  {"shot":"W_fight","spk":"R","text":"मैं? मुझे तो मैगी भी नहीं आती!","hl":["मैगी"],"fx":["whoosh","punch"],"sticker":"sweat"},
+  {"shot":"W_cups","spk":"K","text":"तो आज भूखे सोना, लियो!","hl":["भूखे"],"fx":["punch","ding"]},
+  {"shot":"W_cups","spk":"S","text":"बिल्कुल! हम दोनों बाहर जा रही हैं!","hl":["बाहर"],"fx":["shake","thud"]},
+  {"shot":"CU_R_scared","spk":"R","text":"रुको! मेरे पास एक आइडिया है...","hl":["आइडिया"],"fx":["gulp","punch"],"sticker":"sweat"},
+  {"shot":"CU_R_smile","spk":"R","text":"ऑनलाइन ऑर्डर! दो थाली, चुपचाप!","hl":["चुपचाप"],"fx":["ding","punch"],"sticker":"sparkle"},
+  {"shot":"M_R_S","spk":"S","text":"लियो! ये किसका ऑर्डर आया है?","hl":["किसका"],"fx":["shake","scratch"],"sticker":"anger"},
+  {"shot":"W_throw","spk":"K","text":"तीन थाली? एक और कौन है?","hl":["तीन थाली"],"fx":["shake","whack"],"sticker":"stars","sticker_on":"R"},
+  {"shot":"CU_R_cam","spk":"R","text":"वो... मेरी है! पार्ट फ़ोर!","hl":["पार्ट फ़ोर"],"fx":["punch","tada"],"end":true}
+ ]
+}
