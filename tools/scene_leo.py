@@ -215,7 +215,7 @@ if __name__ == '__main__':
     ap.add_argument('--engine', default='BLENDER_WORKBENCH'); ap.add_argument('--res', type=int, default=720)
     ap.add_argument('--samples', type=int, default=16); ap.add_argument('--shots', default='all')
     ap.add_argument('--out', default='/home/claude/series/shots_leo'); ap.add_argument('--variants', default='')
-    a = ap.parse_args()
+    a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else None)
     ids = list(S.SHOTS) if a.shots == 'all' else a.shots.split(',')
     for sid in ids:
         S.render_shot(sid, a.out, a.engine, a.res, a.samples, a.variants.split(',') if a.variants else None)
