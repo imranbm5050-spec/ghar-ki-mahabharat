@@ -1,0 +1,198 @@
+{
+ "ep": 1,
+ "series": "घर की महाभारत",
+ "title": "चाय की जंग",
+ "next": "पार्ट 2: रिमोट वॉर  |  आज रात 8 बजे",
+ "beats": [
+  {
+   "shot": "CU_R_cam",
+   "spk": "R",
+   "text": "मेरी दो बीवियाँ हैं... और रोज़ महाभारत!",
+   "hl": [
+    "महाभारत"
+   ],
+   "fx": [
+    "punch",
+    "ding"
+   ]
+  },
+  {
+   "shot": "W_calm",
+   "spk": "S",
+   "text": "सुनो जी! आज चाय कौन बनाएगा?",
+   "hl": [
+    "चाय"
+   ],
+   "fx": [
+    "whoosh",
+    "punch"
+   ]
+  },
+  {
+   "shot": "CU_K_smug",
+   "spk": "K",
+   "text": "मैं बनाऊँगी! दीदी को आती ही नहीं!",
+   "hl": [
+    "आती ही नहीं"
+   ],
+   "fx": [
+    "boing",
+    "punch"
+   ]
+  },
+  {
+   "shot": "CU_S_angry",
+   "spk": "S",
+   "text": "क्या? मेरी चाय पूरे मोहल्ले में मशहूर है!",
+   "hl": [
+    "मशहूर"
+   ],
+   "fx": [
+    "shake",
+    "thud"
+   ],
+   "sticker": "anger"
+  },
+  {
+   "shot": "CU_R_scared",
+   "spk": "R",
+   "text": "हे भगवान! अब चाय पर युद्ध होगा!",
+   "hl": [
+    "युद्ध"
+   ],
+   "fx": [
+    "whoosh",
+    "punch"
+   ],
+   "sticker": "sweat"
+  },
+  {
+   "shot": "CU_K_angry",
+   "spk": "K",
+   "text": "मशहूर नहीं, बदनाम! चाय में नमक डालती हो!",
+   "hl": [
+    "नमक"
+   ],
+   "fx": [
+    "shake",
+    "thud"
+   ],
+   "sticker": "anger"
+  },
+  {
+   "shot": "CU_S_smug",
+   "spk": "S",
+   "text": "तुम्हारी चाय में तो पत्ती ही नहीं होती!",
+   "hl": [
+    "पत्ती"
+   ],
+   "fx": [
+    "flash",
+    "boing"
+   ]
+  },
+  {
+   "shot": "W_fight",
+   "spk": "R",
+   "text": "रुको रुको! मैं दोनों की चाय पीऊँगा!",
+   "hl": [
+    "दोनों"
+   ],
+   "fx": [
+    "whoosh",
+    "punch"
+   ],
+   "sticker": "sweat"
+  },
+  {
+   "shot": "W_cups",
+   "spk": "S",
+   "text": "तो बताओ, किसकी चाय सबसे अच्छी?",
+   "hl": [
+    "किसकी"
+   ],
+   "fx": [
+    "punch",
+    "ding"
+   ]
+  },
+  {
+   "shot": "W_cups",
+   "spk": "K",
+   "text": "सच बोलना, वरना आज खाना बंद!",
+   "hl": [
+    "खाना बंद"
+   ],
+   "fx": [
+    "shake",
+    "thud"
+   ]
+  },
+  {
+   "shot": "CU_R_scared",
+   "spk": "R",
+   "text": "भगवान, आज तो मैं गया...",
+   "hl": [
+    "गया"
+   ],
+   "fx": [
+    "gulp",
+    "punch"
+   ],
+   "sticker": "sweat"
+  },
+  {
+   "shot": "CU_R_smile",
+   "spk": "R",
+   "text": "वाह! दोनों की चाय लाजवाब है!",
+   "hl": [
+    "लाजवाब"
+   ],
+   "fx": [
+    "ding",
+    "punch"
+   ],
+   "sticker": "sparkle"
+  },
+  {
+   "shot": "M_R_S",
+   "spk": "S",
+   "text": "झूठ! दोनों अच्छी कैसे हो सकती हैं?",
+   "hl": [
+    "झूठ"
+   ],
+   "fx": [
+    "shake",
+    "scratch"
+   ],
+   "sticker": "anger"
+  },
+  {
+   "shot": "W_throw",
+   "spk": "K",
+   "text": "रमेश! आज तुम्हारी ख़ैर नहीं!",
+   "hl": [
+    "ख़ैर नहीं"
+   ],
+   "fx": [
+    "shake",
+    "whack"
+   ],
+   "sticker": "stars",
+   "sticker_on": "R"
+  },
+  {
+   "shot": "CU_R_cam",
+   "spk": "R",
+   "text": "कल मिलेंगे... अगर ज़िंदा बचा! पार्ट टू!",
+   "hl": [
+    "पार्ट टू"
+   ],
+   "fx": [
+    "punch",
+    "tada"
+   ],
+   "end": true
+  }
+ ]
+}
